@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>For Kuppi, From Parthu 🧥💖</title>
+
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    },
+                    colors: {
+                        cream: '#FFFBF7',
+                        sand: '#F5ECE4',
+                        espresso: '#2C221E',
+                        taupe: '#6E5D56',
+                        terracotta: '#D97757',
+                        terracottaDark: '#B85D40',
+                        gold: '#C89B3C',
+                        goldDark: '#9A721E',
+                        roseSoft: '#FBE8E4'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base Reset & Mobile Safe-Area Stability */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #F7EFE7 0%, #EFE2D5 100%);
+            color: #2C221E;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Centered Mobile App Shell on Desktop, Full-Bleed on Phones */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            background-color: #FFFBF7;
+            box-shadow: 0 20px 50px rgba(44, 34, 30, 0.12);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* Floating Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            z-index: 40;
+            background: rgba(255, 251, 247, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(200, 155, 60, 0.25);
+            padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+            padding-top: 6px;
+        }
+
+        .nav-tab-btn {
+            transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .nav-tab-btn.active {
+            background-color: #FBE8E4;
+            color: #B85D40;
+            font-weight: 700;
+        }
+
+        .nav-tab-btn.active .nav-icon {
+            transform: translateY(-2px) scale(1.1);
+        }
+
+        /* Custom Range Slider for Hoodie Obedience Meter */
+        input[type="range"].hoodie-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #93C5FD 0%, #FCD34D 50%, #D97757 100%);
+            outline: none;
+        }
+
+        input[type="range"].hoodie-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #2C221E;
+            border: 3px solid #FFFBF7;
+            box-shadow: 0 4px 10px rgba(44, 34, 30, 0.28);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"].hoodie-slider::-webkit-slider-thumb:active {
+            transform: scale(1.15);
+        }
+
+        input[type="range"].hoodie-slider::-moz-range-thumb {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #2C221E;
+            border: 3px solid #FFFBF7;
+            box-shadow: 0 4px 10px rgba(44, 34, 30, 0.28);
+            cursor: pointer;
+        }
+
+        /* GPU-Accelerated 3D Flip for Memory Match Cards */
+        .memory-card-btn {
+            perspective: 700px;
+        }
+
+        .memory-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
+        .memory-card-btn.flipped .memory-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .memory-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .memory-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Interactive Touch Surfaces (Prevent Pull-to-Refresh & Scroll Conflicts) */
+        .touch-surface {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Bubble Wrap Pop Animation */
+        .bubble-cell {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, opacity 0.2s ease;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .bubble-cell.popped {
+            transform: scale(0.88);
+            background: rgba(251, 232, 228, 0.65);
+            border-color: rgba(217, 119, 87, 0.35);
+            box-shadow: inset 0 2px 5px rgba(44, 34, 30, 0.1);
+        }
+
+        /* Date Wheel Smooth Cubic-Bezier Spin */
+        #wheelCanvas {
+            transition: transform 3.4s cubic-bezier(0.14, 0.85, 0.22, 1);
+            will-change: transform;
+        }
+
+        /* Pop-in Micro-Animation */
+        @keyframes popScale {
+            0% { transform: scale(0.94); opacity: 0.4; }
+            65% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popScale 0.32s ease-out forwards;
+        }
+
+        /* VIP Peace Coupon Dashed Border */
+        .coupon-border {
+            background: linear-gradient(135deg, #FFFDF9 0%, #FBE8E4 100%);
+            border: 2px dashed #C89B3C;
+            box-shadow: 0 12px 30px rgba(200, 155, 60, 0.16);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sticky Top Header with Music Player & Reset -->
+        <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-gold/20 px-4 py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Cozy Peace Treaty</p>
+                <h1 class="font-serif text-xl font-bold text-espresso leading-tight truncate">Kuppi &amp; Parthu 🧥💖</h1>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="musicToggleBtn" onclick="MusicEngine.toggleMusic()"
+                    class="min-h-[38px] px-2.5 py-1.5 rounded-full bg-sand border border-gold/30 text-xs font-semibold text-espresso flex items-center gap-1 active:scale-95 transition"
+                    aria-label="Toggle background music">
+                    <span id="musicIcon">🔇</span>
+                    <span id="musicLabel" class="max-w-[76px] truncate">Music Off</span>
+                </button>
+
+                <button type="button" id="nextTrackBtn" onclick="MusicEngine.nextTrack()"
+                    class="min-h-[38px] min-w-[38px] rounded-full bg-sand border border-gold/30 text-xs font-bold text-espresso flex items-center justify-center active:scale-95 transition"
+                    title="Switch Melody" aria-label="Switch background melody">
+                    🎼
+                </button>
+
+                <button type="button" id="sfxToggleBtn" onclick="MusicEngine.toggleSfx()"
+                    class="min-h-[38px] min-w-[38px] rounded-full bg-sand border border-gold/30 text-xs flex items-center justify-center active:scale-95 transition"
+                    title="Toggle Sound Effects" aria-label="Toggle sound effects">
+                    🔔
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 px-4 pt-4 pb-6 space-y-5">
+
+            <!-- =====================================================================
+                 TAB 1: HOME (CALM METER, HOODIE SLIDER, TRUTH/DARE, MOOD CHECK-IN)
+                 ===================================================================== -->
+            <section id="tab-home" class="tab-panel space-y-5">
+                <!-- Krupa's Calm & Happy Meter -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-goldDark">Gussa Meltdown Tracker</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Krupa's Calm &amp; Happy Meter</h2>
+                        </div>
+                        <span id="calmPercentBadge" class="px-3 py-1 rounded-full bg-roseSoft text-terracottaDark text-xs font-extrabold">
+                            20% Calm 🌤️
+                        </span>
+                    </div>
+
+                    <div class="w-full h-3.5 bg-sand rounded-full overflow-hidden p-0.5 border border-gold/20">
+                        <div id="calmProgressBar" class="h-full rounded-full bg-gradient-to-r from-gold via-terracotta to-pink-500 transition-all duration-500" style="width: 20%;"></div>
+                    </div>
+
+                    <p id="calmStatusCaption" class="text-xs text-taupe leading-relaxed">
+                        Play mini-games, draw sweet dares, or pop bubbles to melt the gussa up to 100%! ✨
+                    </p>
+
+                    <!-- Unlocked 100% Peace Certificate Card -->
+                    <div id="calmCertificateBox" class="hidden rounded-2xl p-4 coupon-border space-y-2.5 text-center">
+                        <div class="text-2xl">🕊️💖✨</div>
+                        <h4 class="font-serif text-xl font-bold text-espresso">Krupa's Peace &amp; Happiness Certificate</h4>
+                        <p class="text-xs text-espresso/90 leading-relaxed">
+                            "Officially Certified: Kuppi's gussa has melted 100%! Parthu owes her extra care, a cozy hoodie promise, and her favorite treat."
+                        </p>
+                        <a id="certificateWhatsappBtn" href="https://api.whatsapp.com/send?text=" target="_blank" rel="noopener noreferrer"
+                            class="w-full min-h-[48px] rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold shadow flex items-center justify-center gap-2 active:scale-95 transition">
+                            <span>💬 Send Happy Certificate to Parthu</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Hoodie Obedience Meter -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Official Apology #1</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Parthu's Hoodie Meter 🧥</h2>
+                        </div>
+                        <span id="hoodieEmojiBadge" class="text-3xl leading-none">🥶</span>
+                    </div>
+
+                    <p class="text-xs text-taupe leading-relaxed">
+                        Slide to dress stubborn Parthu in warm layers until Boss Kuppi approves:
+                    </p>
+
+                    <div class="pt-1 pb-1">
+                        <input type="range" id="hoodieSlider" class="hoodie-slider" min="0" max="100" value="15" oninput="updateHoodieSlider(this.value)" aria-label="Parthu Hoodie Warmth Level">
+                    </div>
+
+                    <div class="flex justify-between text-[11px] font-semibold text-taupe">
+                        <span>0% Freezing</span>
+                        <span>50% Warm</span>
+                        <span>100% Boss Approved</span>
+                    </div>
+
+                    <div id="hoodieStatusBox" class="p-3 rounded-2xl bg-sand/70 border border-gold/20 text-xs text-espresso font-medium">
+                        "I forgot my hoodie again... please don't stay mad at me, Kuppi 🥺"
+                    </div>
+                </div>
+
+                <!-- Calm & Melt Your Heart: Truth or Sweet Dare Deck -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-goldDark">Interactive Deck</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Truth or Sweet Dare 💌</h2>
+                        </div>
+                        <span class="text-xl">🎯</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="drawTruthOrDare('truth')"
+                            class="min-h-[48px] rounded-2xl bg-roseSoft hover:bg-terracotta/20 border border-terracotta/30 text-terracottaDark text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <span>💬 Honest Truth</span>
+                        </button>
+                        <button type="button" onclick="drawTruthOrDare('dare')"
+                            class="min-h-[48px] rounded-2xl bg-sand hover:bg-gold/20 border border-gold/40 text-espresso text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <span>🎯 Sweet Dare</span>
+                        </button>
+                    </div>
+
+                    <div id="tdCardDisplay" class="p-4 rounded-2xl bg-cream border border-gold/30 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="tdTypeBadge" class="text-[10px] font-bold uppercase tracking-widest text-terracotta">Tap a button above</span>
+                            <span class="text-xs text-goldDark font-semibold">+8% Calm</span>
+                        </div>
+                        <p id="tdPromptText" class="text-sm text-espresso font-medium leading-relaxed">
+                            "Draw an Honest Truth from Parthu or assign him a Sweet Dare that locks straight onto your VIP Peace Pass!"
+                        </p>
+                        <button type="button" id="assignDareBtn" onclick="assignCurrentDareToParthu()"
+                            class="hidden w-full min-h-[46px] rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-sm active:scale-95 transition">
+                            ✅ Assign This Dare to Parthu
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Mood Check-In -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Live Mood Check</span>
+                        <h2 class="font-serif text-xl font-bold text-espresso">How is Kuppi feeling right now?</h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="selectKuppiMood('gussa')"
+                            class="min-h-[46px] px-3 py-2 rounded-2xl bg-sand/70 hover:bg-roseSoft border border-gold/25 text-xs font-semibold text-espresso text-left active:scale-95 transition">
+                            😤 Still Little Gussa
+                        </button>
+                        <button type="button" onclick="selectKuppiMood('melting')"
+                            class="min-h-[46px] px-3 py-2 rounded-2xl bg-sand/70 hover:bg-roseSoft border border-gold/25 text-xs font-semibold text-espresso text-left active:scale-95 transition">
+                            🥺 Melting Slowly
+                        </button>
+                        <button type="button" onclick="selectKuppiMood('coffee')"
+                            class="min-h-[46px] px-3 py-2 rounded-2xl bg-sand/70 hover:bg-roseSoft border border-gold/25 text-xs font-semibold text-espresso text-left active:scale-95 transition">
+                            ☕ Craving Coffee
+                        </button>
+                        <button type="button" onclick="selectKuppiMood('happy')"
+                            class="min-h-[46px] px-3 py-2 rounded-2xl bg-sand/70 hover:bg-roseSoft border border-gold/25 text-xs font-semibold text-espresso text-left active:scale-95 transition">
+                            🥰 Smiling Again
+                        </button>
+                    </div>
+
+                    <div id="moodReplyBox" class="p-3.5 rounded-2xl bg-roseSoft/60 border border-terracotta/25 text-xs text-espresso leading-relaxed">
+                        Tap your mood above and see what Parthu has to say... 💌
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAB 2: ARCADE ("CATCH THE HOODIE!" 60FPS/120HZ SPRITE-CACHED GAME)
+                 ===================================================================== -->
+            <section id="tab-catch" class="tab-panel hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Chill Touch Arcade</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Catch the Hoodie! 🧥</h2>
+                        </div>
+                        <button type="button" id="catchPauseBtn" onclick="togglePauseCatch()"
+                            class="min-h-[38px] px-3 py-1.5 rounded-xl bg-sand border border-gold/30 text-xs font-bold text-espresso active:scale-95 transition">
+                            ⏸ Pause
+                        </button>
+                    </div>
+
+                    <!-- HUD Strip: Lives, Score, Streak & Shield -->
+                    <div class="grid grid-cols-3 gap-2 bg-sand/70 rounded-2xl p-2.5 border border-gold/20 text-center">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-taupe">Warmth</p>
+                            <p id="catchLivesDisplay" class="text-sm font-extrabold text-espresso">❤️❤️❤️</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-taupe">Cozy Score</p>
+                            <p id="catchScoreDisplay" class="text-sm font-extrabold text-terracottaDark">0 / 150</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase text-taupe">Streak / Buff</p>
+                            <p id="catchStreakDisplay" class="text-sm font-extrabold text-goldDark">1x</p>
+                        </div>
+                    </div>
+
+                    <!-- 3-Stage Cozy Progress Bar -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-[11px] font-semibold text-taupe">
+                            <span id="catchStageLabel">Stage 1: Chilly Parthu 🥶</span>
+                            <span id="catchPercentLabel">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-sand rounded-full overflow-hidden">
+                            <div id="catchCozyBar" class="h-full bg-gradient-to-r from-terracotta to-gold rounded-full transition-all duration-200" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Canvas Container -->
+                    <div id="catchCanvasWrapper" class="relative w-full h-[340px] rounded-2xl overflow-hidden border-2 border-gold/30 bg-gradient-to-b from-[#FBE8E4] via-[#FFFBF7] to-[#F5ECE4]">
+                        <canvas id="catchCanvas" class="w-full h-full block touch-surface"></canvas>
+
+                        <!-- Start / Game Over / Win Overlay -->
+                        <div id="catchOverlay" class="absolute inset-0 bg-espresso/75 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center text-cream space-y-3">
+                            <div id="catchOverlayEmoji" class="text-4xl">🧥☕🛡️</div>
+                            <h3 id="catchOverlayTitle" class="font-serif text-2xl font-bold">Dress Parthu Warm!</h3>
+                            <p id="catchOverlayDesc" class="text-xs text-cream/90 leading-relaxed max-w-[260px]">
+                                Catch hoodies (🧥), coffee (☕), and shields (🛡️) while dodging ice cubes (🧊) &amp; cold wind (🌬️)!
+                            </p>
+                            <button type="button" id="catchStartBtn" onclick="startCatchGame()"
+                                class="min-h-[48px] px-6 py-2.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-lg active:scale-95 transition">
+                                ▶ Start Cozy Game
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thumb-Friendly Left / Right Controls -->
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <button type="button" id="catchLeftBtn"
+                            class="min-h-[52px] rounded-2xl bg-sand active:bg-terracotta/25 border border-gold/35 text-base font-extrabold text-espresso flex items-center justify-center select-none">
+                            ⬅️ Left
+                        </button>
+                        <button type="button" id="catchRightBtn"
+                            class="min-h-[52px] rounded-2xl bg-sand active:bg-terracotta/25 border border-gold/35 text-base font-extrabold text-espresso flex items-center justify-center select-none">
+                            Right ➡️
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAB 3: CARDS (LOVE & CARE MEMORY MATCH + SCRATCH-TO-REVEAL NOTES)
+                 ===================================================================== -->
+            <section id="tab-cards" class="tab-panel hidden space-y-5">
+                <!-- Love & Care Memory Match -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">4x3 Memory Pair</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Love &amp; Care Match 🃏</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="memoryMatchCount" class="px-2.5 py-1 rounded-full bg-roseSoft text-terracottaDark text-xs font-bold">
+                                0 / 6 Matched
+                            </span>
+                            <button type="button" onclick="initMemoryGame()"
+                                class="min-h-[36px] px-2.5 py-1 rounded-xl bg-sand border border-gold/30 text-xs font-bold text-espresso active:scale-95 transition"
+                                aria-label="Restart Memory Match">
+                                🔄
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="memoryMatchNote" class="p-2.5 rounded-xl bg-sand/70 border border-gold/20 text-xs text-espresso font-medium min-h-[42px] flex items-center">
+                        Tap any two cards to uncover why Parthu adores you...
+                    </p>
+
+                    <div id="memoryGrid" class="grid grid-cols-4 gap-2.5"></div>
+                </div>
+
+                <!-- Scratch-to-Reveal Secret Love Notes -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-goldDark">Gold Foil Cards</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Scratch Secret Notes ✨</h2>
+                        </div>
+                        <button type="button" onclick="resetAllScratchCards()"
+                            class="min-h-[36px] px-3 py-1 rounded-xl bg-sand border border-gold/30 text-xs font-bold text-espresso active:scale-95 transition">
+                            ✨ Re-Foil
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-taupe">Rub each gold card with your thumb to reveal Parthu's hidden confessions:</p>
+
+                    <div class="space-y-3">
+                        <div class="relative h-[86px] rounded-2xl overflow-hidden border border-gold/40 bg-roseSoft/70 flex items-center justify-center p-3 text-center">
+                            <p class="text-xs font-bold text-espresso leading-relaxed">
+                                "Secret #1: You are officially permitted to steal my favorite hoodie whenever we meet. 🧥💕"
+                            </p>
+                            <canvas class="scratch-canvas absolute inset-0 w-full h-full touch-surface cursor-pointer"></canvas>
+                        </div>
+
+                        <div class="relative h-[86px] rounded-2xl overflow-hidden border border-gold/40 bg-roseSoft/70 flex items-center justify-center p-3 text-center">
+                            <p class="text-xs font-bold text-espresso leading-relaxed">
+                                "Secret #2: Even when you scold me, all I can think about is how adorable you look caring for me. 🥰✨"
+                            </p>
+                            <canvas class="scratch-canvas absolute inset-0 w-full h-full touch-surface cursor-pointer"></canvas>
+                        </div>
+
+                        <div class="relative h-[86px] rounded-2xl overflow-hidden border border-gold/40 bg-roseSoft/70 flex items-center justify-center p-3 text-center">
+                            <p class="text-xs font-bold text-espresso leading-relaxed">
+                                "Secret #3: I owe you an unlimited coffee &amp; dessert date whenever you say the word. ☕🍰"
+                            </p>
+                            <canvas class="scratch-canvas absolute inset-0 w-full h-full touch-surface cursor-pointer"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAB 4: SATISFY (4-4-4 BREATHING + BUBBLE WRAP + STARLIGHT SWIRL)
+                 ===================================================================== -->
+            <section id="tab-satisfy" class="tab-panel hidden space-y-5">
+                <!-- 4-4-4 Calming Breathing Orb -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3 text-center">
+                    <div class="flex items-center justify-between text-left">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Deep Breath with Parthu</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">4-4-4 Calming Ring 🕊️</h2>
+                        </div>
+                        <button type="button" id="breathToggleBtn" onclick="toggleBreathingGuide()"
+                            class="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-roseSoft border border-terracotta/30 text-xs font-bold text-terracottaDark active:scale-95 transition">
+                            ▶ Start
+                        </button>
+                    </div>
+
+                    <div class="py-4 flex flex-col items-center justify-center">
+                        <div id="breathOrb" class="w-28 h-28 rounded-full bg-gradient-to-br from-roseSoft via-terracotta/30 to-gold/30 border-2 border-terracotta/40 flex flex-col items-center justify-center shadow-inner transition-transform duration-[3800ms] ease-in-out scale-100">
+                            <span id="breathPhaseText" class="text-xs font-extrabold text-espresso">Tap Start</span>
+                            <span class="text-lg">🌸</span>
+                        </div>
+                        <p id="breathSubText" class="text-xs text-taupe mt-3">4s Inhale • 4s Hold • 4s Exhale</p>
+                    </div>
+                </div>
+
+                <!-- 6x6 Pop the Gussa Bubble Wrap -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-goldDark">ASMR Stress Relief</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Pop the Gussa Bubbles 🫧</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="bubblePopCounter" class="text-xs font-bold text-terracottaDark">0 / 36 Popped</span>
+                            <button type="button" onclick="buildBubbleGrid()"
+                                class="min-h-[36px] px-2.5 py-1 rounded-xl bg-sand border border-gold/30 text-xs font-bold text-espresso active:scale-95 transition">
+                                🔄
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-taupe">Tap or slide your finger continuously across the bubbles:</p>
+
+                    <div id="bubbleGrid" class="grid grid-cols-6 gap-2 touch-surface"></div>
+                </div>
+
+                <!-- Cozy Hoodie Thread & Starlight Swirl -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Touch Particle Art</span>
+                            <h2 class="font-serif text-xl font-bold text-espresso">Starlight Yarn Swirl ✨</h2>
+                        </div>
+                        <button type="button" onclick="clearStarlightCanvas()"
+                            class="min-h-[36px] px-3 py-1 rounded-xl bg-sand border border-gold/30 text-xs font-bold text-espresso active:scale-95 transition">
+                            🧹 Clear
+                        </button>
+                    </div>
+
+                    <div id="starlightWrapper" class="w-full h-[240px] rounded-2xl overflow-hidden border border-gold/30 bg-cream">
+                        <canvas id="starlightCanvas" class="w-full h-full block touch-surface"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAB 5: PASS (DATE WHEEL, FORGIVENESS ARENA & VIP PEACE COUPON)
+                 ===================================================================== -->
+            <section id="tab-pass" class="tab-panel hidden space-y-5">
+                <!-- Spin the Flirt & Date Wheel -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3 text-center">
+                    <div class="text-left">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-goldDark">Bonus Reward</span>
+                        <h2 class="font-serif text-xl font-bold text-espresso">Spin the Date Wheel 🎡</h2>
+                    </div>
+
+                    <div class="relative w-[250px] h-[250px] mx-auto my-2 flex items-center justify-center">
+                        <!-- Top Pointer -->
+                        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 text-xl drop-shadow">🔻</div>
+                        <canvas id="wheelCanvas" width="250" height="250" class="rounded-full shadow-md border-4 border-cream"></canvas>
+                    </div>
+
+                    <p class="text-xs text-taupe">
+                        Current Wheel Prize: <strong id="wheelBonusText" class="text-terracottaDark">Hot Coffee &amp; Pastry Date ☕</strong>
+                    </p>
+
+                    <button type="button" id="spinWheelBtn" onclick="spinDateWheel()"
+                        class="w-full min-h-[48px] rounded-2xl bg-gold hover:bg-goldDark text-white text-xs font-bold shadow active:scale-95 transition">
+                        🎡 Spin for Parthu's Penalty!
+                    </button>
+                </div>
+
+                <!-- Peace Treaty Forgiveness Arena -->
+                <div class="bg-white rounded-3xl p-4 border border-gold/25 shadow-sm space-y-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta">Official Decision</span>
+                        <h2 class="font-serif text-xl font-bold text-espresso">Do you forgive Parthu? 🥺💖</h2>
+                    </div>
+
+                    <div id="forgivenessArena" class="relative w-full min-h-[112px] rounded-2xl bg-sand/60 border border-gold/25 p-3 flex flex-wrap items-center justify-center gap-3 overflow-hidden">
+                        <button type="button" onclick="handleForgiveClick()"
+                            class="min-h-[48px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md active:scale-95 transition z-10">
+                            💖 Yes, I Forgive You!
+                        </button>
+
+                        <button type="button" id="noDodgeBtn"
+                            onpointerdown="dodgeNoButton(event)"
+                            onmouseover="dodgeNoButton(event)"
+                            class="min-h-[48px] px-4 py-2.5 rounded-2xl bg-rose-200 border border-rose-300 text-rose-900 text-xs font-bold shadow-sm transition-all duration-150">
+                            Still Mad 😤
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customizable VIP Peace Pass & WhatsApp Share -->
+                <div id="vipCouponBox" class="rounded-3xl p-5 coupon-border space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-full bg-gold/20 text-goldDark text-[10px] font-extrabold uppercase tracking-wider">
+                            VIP Peace Pass #001
+                        </span>
+                        <button type="button" onclick="resetSavedPeacePass()"
+                            class="text-[11px] font-bold text-taupe underline">
+                            Reset Pass
+                        </button>
+                    </div>
+
+                    <div class="space-y-2.5 text-left">
+                        <div>
+                            <label for="customTreatSelect" class="block text-[11px] font-bold text-espresso mb-1">1. Choose Your Date Treat:</label>
+                            <select id="customTreatSelect" onchange="updateCustomVoucher(true)"
+                                class="w-full min-h-[44px] rounded-xl bg-white border border-gold/35 px-3 text-xs font-semibold text-espresso">
+                                <option value="Hot Coffee & Dessert Date ☕🍰">Hot Coffee &amp; Dessert Date ☕🍰</option>
+                                <option value="Ice Cream & Long Drive 🍦🚗">Ice Cream &amp; Long Drive 🍦🚗</option>
+                                <option value="Favorite Street Food Feast 🌮✨">Favorite Street Food Feast 🌮✨</option>
+                                <option value="Cozy Movie & Chocolates 🍫🎬">Cozy Movie &amp; Chocolates 🍫🎬</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="customHoodieSelect" class="block text-[11px] font-bold text-espresso mb-1">2. Parthu's Mandatory Hoodie Rule:</label>
+                            <select id="customHoodieSelect" onchange="updateCustomVoucher(true)"
+                                class="w-full min-h-[44px] rounded-xl bg-white border border-gold/35 px-3 text-xs font-semibold text-espresso">
+                                <option value="Must wear 1 warm hoodie every evening 🧥">Must wear 1 warm hoodie every evening 🧥</option>
+                                <option value="2 hoodies whenever temperature drops 🧥🧥">2 hoodies whenever temperature drops 🧥🧥</option>
+                                <option value="Always ask Boss Kuppi before stepping out 👑">Always ask Boss Kuppi before stepping out 👑</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="customNoteInput" class="block text-[11px] font-bold text-espresso mb-1">3. Add a Note for Parthu (Optional):</label>
+                            <input type="text" id="customNoteInput" maxlength="90" oninput="updateCustomVoucher(true)"
+                                placeholder="e.g., Come pick me up at 6 PM sharp!"
+                                class="w-full min-h-[44px] rounded-xl bg-white border border-gold/35 px-3 text-xs text-espresso">
+                        </div>
+                    </div>
+
+                    <!-- Live Coupon Preview Card -->
+                    <div class="bg-white/90 rounded-2xl p-3.5 border border-gold/30 space-y-1.5 text-xs">
+                        <p class="font-serif text-lg font-bold text-espresso" id="voucherTitleDisplay">Hot Coffee &amp; Dessert Date ☕🍰</p>
+                        <p class="text-taupe"><strong>Hoodie Rule:</strong> <span id="voucherHoodieDisplay" class="text-espresso">Must wear 1 warm hoodie every evening 🧥</span></p>
+                        <p class="text-taupe"><strong>Assigned Dare(s):</strong> <span id="voucherAssignedDareDisplay" class="text-espresso">Record a 15-second sweet voice note admitting Kuppi was 100% right 🎙️</span></p>
+                        <p class="text-taupe"><strong>Wheel Bonus:</strong> <span id="voucherWheelBonus" class="text-terracottaDark font-semibold">Hot Coffee &amp; Pastry Date ☕</span></p>
+                        <p id="voucherNoteRow" class="hidden text-taupe"><strong>Kuppi's Note:</strong> <span id="voucherNoteDisplay" class="italic text-espresso"></span></p>
+                    </div>
+
+                    <!-- Share Actions -->
+                    <div class="space-y-2 pt-1">
+                        <a id="whatsappSendBtn" href="https://api.whatsapp.com/send?text=" target="_blank" rel="noopener noreferrer"
+                            class="w-full min-h-[50px] rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold shadow-md flex items-center justify-center gap-2 active:scale-95 transition">
+                            <span>💬 Send Directly on WhatsApp</span>
+                        </a>
+
+                        <button type="button" onclick="copyVoucherMessage()"
+                            class="w-full min-h-[44px] rounded-2xl bg-espresso hover:bg-espresso/90 text-cream text-xs font-bold flex items-center justify-center gap-2 active:scale-95 transition">
+                            <span>📋 Copy VIP Peace Pass Text</span>
+                        </button>
+
+                        <p id="copyFeedbackText" class="hidden text-center text-[11px] font-bold text-emerald-700">
+                            ✓ Copied! Paste it straight into Parthu's chat!
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom 5-Tab Navigation Bar -->
+        <nav class="bottom-nav px-2" aria-label="Primary Navigation">
+            <div class="grid grid-cols-5 gap-1">
+                <button type="button" data-tab="home" onclick="switchTab('home')" aria-selected="true"
+                    class="nav-tab-btn active min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-taupe">
+                    <span class="nav-icon text-lg leading-none transition-transform">🏠</span>
+                    <span class="text-[10px] tracking-tight">Home</span>
+                </button>
+
+                <button type="button" data-tab="catch" onclick="switchTab('catch')" aria-selected="false"
+                    class="nav-tab-btn min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-taupe">
+                    <span class="nav-icon text-lg leading-none transition-transform">🧥</span>
+                    <span class="text-[10px] tracking-tight">Arcade</span>
+                </button>
+
+                <button type="button" data-tab="cards" onclick="switchTab('cards')" aria-selected="false"
+                    class="nav-tab-btn min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-taupe">
+                    <span class="nav-icon text-lg leading-none transition-transform">🃏</span>
+                    <span class="text-[10px] tracking-tight">Cards</span>
+                </button>
+
+                <button type="button" data-tab="satisfy" onclick="switchTab('satisfy')" aria-selected="false"
+                    class="nav-tab-btn min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-taupe">
+                    <span class="nav-icon text-lg leading-none transition-transform">✨</span>
+                    <span class="text-[10px] tracking-tight">Satisfy</span>
+                </button>
+
+                <button type="button" data-tab="pass" onclick="switchTab('pass')" aria-selected="false"
+                    class="nav-tab-btn min-h-[52px] rounded-2xl flex flex-col items-center justify-center gap-0.5 text-taupe">
+                    <span class="nav-icon text-lg leading-none transition-transform">🎟️</span>
+                    <span class="text-[10px] tracking-tight">Pass</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Non-Blocking Toast Feedback Pill -->
+        <div id="toastBox" role="status" aria-live="polite"
+            class="fixed bottom-[86px] left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-espresso text-cream text-xs font-semibold shadow-lg pointer-events-none opacity-0 translate-y-3 transition-all duration-200 whitespace-nowrap max-w-[92vw] truncate">
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           0. SAFE STORAGE, HAPTICS & TOAST HELPERS
+           ========================================================================== */
+        const STORAGE_KEY = 'kuppi_parthu_hoodie_v2';
+        const DEFAULT_DARE = 'Record a 15-second sweet voice note admitting Kuppi was 100% right 🎙️';
+
+        const StorageHelper = {
+            save(data) {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (_) {}
+            },
+            load() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : null;
+                } catch (_) {
+                    return null;
+                }
+            },
+            clear() {
+                try {
+                    window.localStorage.removeItem(STORAGE_KEY);
+                } catch (_) {}
+            }
+        };
+
+        function triggerHaptic(ms = 12) {
+            try {
+                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                    navigator.vibrate(ms);
+                }
+            } catch (_) {}
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2400);
+        }
+
+        /* ==========================================================================
+           1. HARDENED WEB AUDIO ENGINE (3 TRACKS + PENTATONIC SFX + NODE CLEANUP)
+           ========================================================================== */
+        const MusicEngine = (() => {
+            let ctx = null;
+            let masterGain = null;
+            let musicEnabled = false;
+            let sfxEnabled = true;
+            let loopTimer = null;
+            let stepIndex = 0;
+            let trackIndex = 0;
+
+            const tracks = [
+                {
+                    name: 'Winter Lo-Fi',
+                    tempoMs: 560,
+                    notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63]
+                },
+                {
+                    name: 'Music Box',
+                    tempoMs: 480,
+                    notes: [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46]
+                },
+                {
+                    name: 'Piano Rain',
+                    tempoMs: 640,
+                    notes: [220.00, 261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66]
+                }
+            ];
+
+            function ensureContext() {
+                try {
+                    if (!ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return false;
+                        ctx = new AudioCtx();
+                        masterGain = ctx.createGain();
+                        masterGain.gain.setValueAtTime(0.18, ctx.currentTime);
+                        masterGain.connect(ctx.destination);
+                    }
+                    if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
+                        const p = ctx.resume();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    }
+                    return Boolean(ctx);
+                } catch (_) {
+                    return false;
+                }
+            }
+
+            function scheduleNote(freq, durationSec = 0.45, volume = 0.14, wave = 'sine') {
+                try {
+                    if (!ensureContext() || !ctx || !masterGain || ctx.state !== 'running') return;
+                    const now = ctx.currentTime;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.08, durationSec));
+
+                    osc.connect(gain);
+                    gain.connect(masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + durationSec + 0.04);
+                    osc.onended = () => {
+                        try {
+                            osc.disconnect();
+                            gain.disconnect();
+                        } catch (_) {}
+                    };
+                } catch (_) {}
+            }
+
+            function stopScheduler() {
+                if (loopTimer !== null) {
+                    clearInterval(loopTimer);
+                    loopTimer = null;
+                }
+            }
+
+            function startScheduler() {
+                stopScheduler();
+                if (!musicEnabled || document.hidden) return;
+                const track = tracks[trackIndex % tracks.length];
+                loopTimer = setInterval(() => {
+                    if (!musicEnabled || document.hidden) {
+                        stopScheduler();
+                        return;
+                    }
+                    const note = track.notes[stepIndex % track.notes.length];
+                    stepIndex++;
+                    scheduleNote(note, (track.tempoMs / 1000) * 1.35, 0.11, 'sine');
+                }, track.tempoMs);
+            }
+
+            function updateMusicUI() {
+                const btn = document.getElementById('musicToggleBtn');
+                const icon = document.getElementById('musicIcon');
+                const label = document.getElementById('musicLabel');
+                if (!btn || !icon || !label) return;
+
+                if (musicEnabled) {
+                    icon.textContent = '🎵';
+                    label.textContent = tracks[trackIndex].name;
+                    btn.classList.add('border-terracotta/50', 'bg-terracotta/10');
+                } else {
+                    icon.textContent = '🔇';
+                    label.textContent = 'Music Off';
+                    btn.classList.remove('border-terracotta/50', 'bg-terracotta/10');
+                }
+            }
+
+            function toggleMusic() {
+                ensureContext();
+                musicEnabled = !musicEnabled;
+                if (musicEnabled) {
+                    stepIndex = 0;
+                    startScheduler();
+                    showToast(`Playing: ${tracks[trackIndex].name} 🎶`);
+                } else {
+                    stopScheduler();
+                    showToast('Background music paused 🔇');
+                }
+                updateMusicUI();
+            }
+
+            function nextTrack() {
+                ensureContext();
+                trackIndex = (trackIndex + 1) % tracks.length;
+                stepIndex = 0;
+                if (!musicEnabled) musicEnabled = true;
+                startScheduler();
+                updateMusicUI();
+                showToast(`Track: ${tracks[trackIndex].name} 🎼`);
+            }
+
+            function toggleSfx() {
+                ensureContext();
+                sfxEnabled = !sfxEnabled;
+                const btn = document.getElementById('sfxToggleBtn');
+                if (btn) {
+                    btn.textContent = sfxEnabled ? '🔔' : '🔕';
+                    btn.style.opacity = sfxEnabled ? '1' : '0.55';
+                }
+                if (sfxEnabled) playPop(587.33, 0.16);
+                showToast(sfxEnabled ? 'Sound effects ON 🔔' : 'Sound effects muted 🔕');
+            }
+
+            function playPop(freq = 523.25, duration = 0.2) {
+                if (!sfxEnabled) return;
+                scheduleNote(freq, duration, 0.16, 'triangle');
+            }
+
+            function playChime() {
+                if (!sfxEnabled) return;
+                const chord = [523.25, 659.25, 783.99, 1046.50];
+                chord.forEach((f, idx) => {
+                    setTimeout(() => scheduleNote(f, 0.45, 0.13, 'sine'), idx * 75);
+                });
+            }
+
+            function handleVisibilityChange() {
+                if (document.hidden) {
+                    stopScheduler();
+                } else if (musicEnabled) {
+                    ensureContext();
+                    startScheduler();
+                }
+            }
+
+            return {
+                ensureContext,
+                toggleMusic,
+                nextTrack,
+                toggleSfx,
+                playPop,
+                playChime,
+                handleVisibilityChange
+            };
+        })();
+
+        ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => MusicEngine.ensureContext(), { once: true, passive: true });
+        });
+
+        /* ==========================================================================
+           2. SHARED APP STATE, CALM METER & TAB NAVIGATION
+           ========================================================================== */
+        let activeTabId = 'home';
+        let calmPercentage = 20;
+        let certificateCelebrated = false;
+        let assignedDaresList = [DEFAULT_DARE];
+        let latestWheelPrize = 'Hot Coffee & Pastry Date ☕';
+        let currentDrawnDare = '';
+
+        function getFormattedDaresSummary() {
+            return assignedDaresList.length > 0 ? assignedDaresList.join(' + ') : DEFAULT_DARE;
+        }
+
+        function persistAppState() {
+            StorageHelper.save({
+                calmPercentage,
+                assignedDaresList,
+                latestWheelPrize,
+                treat: document.getElementById('customTreatSelect')?.value || 'Hot Coffee & Dessert Date ☕🍰',
+                hoodieRule: document.getElementById('customHoodieSelect')?.value || 'Must wear 1 warm hoodie every evening 🧥',
+                note: document.getElementById('customNoteInput')?.value || ''
+            });
+        }
+
+        function hydrateAppState() {
+            const saved = StorageHelper.load();
+            if (!saved) return;
+
+            if (typeof saved.calmPercentage === 'number' && !Number.isNaN(saved.calmPercentage)) {
+                calmPercentage = Math.max(20, Math.min(100, saved.calmPercentage));
+            }
+            if (Array.isArray(saved.assignedDaresList) && saved.assignedDaresList.length > 0) {
+                const cleaned = saved.assignedDaresList
+                    .map(d => String(d).replace(/sweater/gi, 'hoodie'))
+                    .filter(d => !/selfie/i.test(d));
+                assignedDaresList = cleaned.length > 0 ? cleaned : [DEFAULT_DARE];
+            }
+            if (typeof saved.latestWheelPrize === 'string' && saved.latestWheelPrize.trim()) {
+                latestWheelPrize = saved.latestWheelPrize.replace(/sweater/gi, 'hoodie');
+            }
+
+            const treatSel = document.getElementById('customTreatSelect');
+            const hoodieSel = document.getElementById('customHoodieSelect');
+            const noteInput = document.getElementById('customNoteInput');
+
+            if (treatSel && saved.treat) treatSel.value = saved.treat;
+            if (hoodieSel && saved.hoodieRule) hoodieSel.value = saved.hoodieRule.replace(/sweater/gi, 'hoodie');
+            if (noteInput && typeof saved.note === 'string') noteInput.value = saved.note;
+
+            renderCalmMeter();
+        }
+
+        function resetSavedPeacePass() {
+            StorageHelper.clear();
+            calmPercentage = 20;
+            certificateCelebrated = false;
+            assignedDaresList = [DEFAULT_DARE];
+            latestWheelPrize = 'Hot Coffee & Pastry Date ☕';
+
+            const treatSel = document.getElementById('customTreatSelect');
+            const hoodieSel = document.getElementById('customHoodieSelect');
+            const noteInput = document.getElementById('customNoteInput');
+            if (treatSel) treatSel.selectedIndex = 0;
+            if (hoodieSel) hoodieSel.selectedIndex = 0;
+            if (noteInput) noteInput.value = '';
+
+            renderCalmMeter();
+            updateCustomVoucher(false);
+            updateCertificateLink();
+            showToast('VIP Peace Pass reset to fresh defaults ✨');
+        }
+
+        function renderCalmMeter() {
+            const badge = document.getElementById('calmPercentBadge');
+            const bar = document.getElementById('calmProgressBar');
+            const caption = document.getElementById('calmStatusCaption');
+            const certBox = document.getElementById('calmCertificateBox');
+
+            const pct = Math.max(0, Math.min(100, Math.round(calmPercentage)));
+            if (bar) bar.style.width = `${pct}%`;
+
+            if (badge) {
+                if (pct >= 100) badge.textContent = '100% Happy 💖';
+                else if (pct >= 70) badge.textContent = `${pct}% Cozy 🥰`;
+                else if (pct >= 45) badge.textContent = `${pct}% Melting 😊`;
+                else badge.textContent = `${pct}% Calm 🌤️`;
+            }
+
+            if (caption) {
+                if (pct >= 100) {
+                    caption.textContent = 'Mission accomplished! Krupa is officially calm & smiling again! 💖';
+                } else if (pct >= 60) {
+                    caption.textContent = 'Almost at 100%! Keep playing or spin the Date Wheel to unlock your Peace Certificate ✨';
+                } else {
+                    caption.textContent = 'Play mini-games, draw sweet dares, or pop bubbles to melt the gussa up to 100%! ✨';
+                }
+            }
+
+            if (certBox) {
+                if (pct >= 100) {
+                    certBox.classList.remove('hidden');
+                    updateCertificateLink();
+                } else {
+                    certBox.classList.add('hidden');
+                }
+            }
+        }
+
+        function addCalmPoints(points) {
+            const prev = calmPercentage;
+            calmPercentage = Math.min(100, calmPercentage + points);
+            renderCalmMeter();
+            persistAppState();
+
+            if (prev < 100 && calmPercentage >= 100 && !certificateCelebrated) {
+                certificateCelebrated = true;
+                launchCelebrationBurst();
+                MusicEngine.playChime();
+                showToast('100% Calm Reached! Peace Certificate Unlocked 🕊️💖');
+            }
+        }
+
+        function updateCertificateLink() {
+            const msg = `Hey Parthu! I played your app and reached 100% Calm & Happy 💖\n• Assigned Dare(s): ${getFormattedDaresSummary()}\n• Hoodie Promise: Active 🧥\nNow come make me smile! ✨`;
+            const btn = document.getElementById('certificateWhatsappBtn');
+            if (btn) btn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
+        }
+
+        function switchTab(tabId) {
+            activeTabId = tabId;
+
+            if (tabId !== 'catch' && catchRunning && !catchPaused) {
+                togglePauseCatch();
+            }
+            if (tabId !== 'satisfy') {
+                stopBreathingGuide();
+                stopStarlightLoop();
+            }
+
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+            });
+
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tabId;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            requestAnimationFrame(() => {
+                if (tabId === 'catch') {
+                    resizeCatchCanvas();
+                    if (!catchRunning || catchPaused) renderCatchScene();
+                } else if (tabId === 'cards') {
+                    initScratchCards(false);
+                } else if (tabId === 'satisfy') {
+                    resizeStarlightCanvas();
+                    startStarlightLoop();
+                }
+            });
+        }
+
+        /* ==========================================================================
+           3. TAB 1: HOODIE SLIDER, TRUTH/DARE DECK & MOOD CHECK-IN
+           ========================================================================== */
+        let hoodieSliderRewarded = false;
+        function updateHoodieSlider(val) {
+            const v = Number(val);
+            const emojiEl = document.getElementById('hoodieEmojiBadge');
+            const boxEl = document.getElementById('hoodieStatusBox');
+            if (!emojiEl || !boxEl) return;
+
+            if (v < 30) {
+                emojiEl.textContent = '🥶';
+                boxEl.textContent = '"I forgot my hoodie again... please don\'t stay mad at me, Kuppi 🥺"';
+            } else if (v < 75) {
+                emojiEl.textContent = '🧥';
+                boxEl.textContent = '"Putting on my warm hoodie right now! See, I\'m listening to Boss Kuppi 😊"';
+            } else {
+                emojiEl.textContent = '🥰';
+                boxEl.textContent = '"100% Warm, Cozy & Obedient! Now does Parthu get a cute smile from Kuppi? 💖"';
+                if (!hoodieSliderRewarded) {
+                    hoodieSliderRewarded = true;
+                    addCalmPoints(10);
+                    MusicEngine.playPop(659.25, 0.2);
+                }
+            }
+        }
+
+        const truthPrompts = [
+            "Honest Truth: You were 100% right about the hoodie, Kuppi. I only act stubborn because the way you care and scold me makes me feel so loved.",
+            "Honest Truth: Even when you're mad at me, hearing your voice is still my favorite part of the day. I hate making you worry.",
+            "Honest Truth: I promise I won't be careless about cold weather again—your peace of mind means way more to me than my excuses.",
+            "Honest Truth: Out of everyone in the world, nobody cares for me the way you do, Krupa. Thank you for always looking out for me.",
+            "Honest Truth: Seeing you upset breaks my heart a little—I'd wear three hoodies in summer just to see that cute smile back on your face."
+        ];
+
+        const darePrompts = [
+            "Record a 15-second sweet voice note admitting Kuppi was 100% right 🎙️",
+            "Write 3 genuine reasons why Kuppi is your favorite person on WhatsApp right now 💌",
+            "Plan a cozy coffee or hot chocolate date completely of Kuppi's choice ☕🍰",
+            "Give Kuppi 15 minutes of uninterrupted attention with zero excuses 💖",
+            "Dedicate a romantic song to Kuppi and tell her which line reminds you of her 🎶"
+        ];
+
+        let remainingTruthPool = [...truthPrompts];
+        let remainingDarePool = [...darePrompts];
+        let lastDrawnTruth = '';
+
+        function drawTruthOrDare(type) {
+            const card = document.getElementById('tdCardDisplay');
+            const badge = document.getElementById('tdTypeBadge');
+            const textEl = document.getElementById('tdPromptText');
+            const assignBtn = document.getElementById('assignDareBtn');
+            if (!card || !badge || !textEl || !assignBtn) return;
+
+            card.classList.remove('animate-pop');
+            void card.offsetWidth;
+            card.classList.add('animate-pop');
+
+            if (type === 'truth') {
+                if (remainingTruthPool.length === 0) {
+                    remainingTruthPool = truthPrompts.filter(t => t !== lastDrawnTruth);
+                }
+                const idx = Math.floor(Math.random() * remainingTruthPool.length);
+                const picked = remainingTruthPool.splice(idx, 1)[0];
+                lastDrawnTruth = picked;
+                currentDrawnDare = '';
+
+                badge.textContent = 'Honest Truth from Parthu 💬';
+                badge.className = 'text-[10px] font-bold uppercase tracking-widest text-terracotta';
+                textEl.textContent = `"${picked}"`;
+                assignBtn.classList.add('hidden');
+                addCalmPoints(8);
+                MusicEngine.playPop(587.33, 0.22);
+            } else {
+                if (remainingDarePool.length === 0) {
+                    remainingDarePool = darePrompts.filter(d => d !== currentDrawnDare);
+                }
+                const idx = Math.floor(Math.random() * remainingDarePool.length);
+                const picked = remainingDarePool.splice(idx, 1)[0];
+                currentDrawnDare = picked;
+
+                badge.textContent = 'Sweet Dare for Parthu 🎯';
+                badge.className = 'text-[10px] font-bold uppercase tracking-widest text-goldDark';
+                textEl.textContent = `"${picked}"`;
+                assignBtn.classList.remove('hidden');
+                assignBtn.textContent = assignedDaresList.includes(picked)
+                    ? '✓ Already on VIP Peace Pass'
+                    : '✅ Assign This Dare to Parthu';
+                addCalmPoints(8);
+                MusicEngine.playPop(659.25, 0.22);
+            }
+            triggerHaptic(12);
+        }
+
+        function assignCurrentDareToParthu() {
+            if (!currentDrawnDare) return;
+            const assignBtn = document.getElementById('assignDareBtn');
+            if (!assignedDaresList.includes(currentDrawnDare)) {
+                assignedDaresList.push(currentDrawnDare);
+                addCalmPoints(15);
+                updateCustomVoucher(true);
+                updateCertificateLink();
+                MusicEngine.playChime();
+                triggerHaptic(22);
+                showToast('Dare locked onto your VIP Peace Pass! 🎯💖');
+            } else {
+                showToast('This dare is already on your VIP Pass! ✨');
+            }
+            if (assignBtn) assignBtn.textContent = '✓ Added to VIP Peace Pass';
+        }
+
+        const moodReplies = {
+            gussa: 'Parthu says: "I know I messed up by not wearing my hoodie, Kuppi. Take all the time you need—I\'m right here waiting with hot coffee & zero excuses! 🥺🧥"',
+            melting: 'Parthu says: "Aha! That means my apology is working! Just one tiny smile from you and my whole day is fixed. 🥰✨"',
+            coffee: 'Parthu says: "Say less! Hot coffee + your favorite dessert is officially on me today. Open the Pass tab to lock it in! ☕🍰"',
+            happy: 'Parthu says: "Best news ever!! Seeing my Kuppi happy again is worth wearing 10 hoodies in a row! 💖👑"'
+        };
+
+        function selectKuppiMood(moodKey) {
+            const box = document.getElementById('moodReplyBox');
+            if (!box) return;
+            box.textContent = moodReplies[moodKey] || moodReplies.melting;
+            box.classList.remove('animate-pop');
+            void box.offsetWidth;
+            box.classList.add('animate-pop');
+            addCalmPoints(6);
+            MusicEngine.playPop(523.25, 0.18);
+            triggerHaptic(10);
+        }
+
+        /* ==========================================================================
+           4. TAB 2: "CATCH THE HOODIE!" (60FPS / 120HZ SPRITE-CACHED ARCADE ENGINE)
+           ========================================================================== */
+        const catchCanvas = document.getElementById('catchCanvas');
+        const catchCtx = catchCanvas ? catchCanvas.getContext('2d') : null;
+
+        // Offscreen Sprite Cache for crisp Retina emoji rendering without per-frame fillText()
+        const SpriteCache = (() => {
+            const cache = new Map();
+            function getSprite(emoji, logicalSize) {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const key = `${emoji}_${logicalSize}_${dpr}`;
+                if (cache.has(key)) return cache.get(key);
+
+                const pad = 10;
+                const dim = Math.ceil((logicalSize + pad) * dpr);
+                const off = document.createElement('canvas');
+                off.width = dim;
+                off.height = dim;
+                const octx = off.getContext('2d');
+                if (octx) {
+                    octx.scale(dpr, dpr);
+                    octx.font = `${logicalSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+                    octx.textAlign = 'center';
+                    octx.textBaseline = 'middle';
+                    octx.fillText(emoji, (logicalSize + pad) * 0.5, (logicalSize + pad) * 0.5 + 2);
+                }
+                cache.set(key, off);
+                return off;
+            }
+            return { getSprite };
+        })();
+
+        let catchWidth = 340;
+        let catchHeight = 340;
+        let catchRunning = false;
+        let catchPaused = false;
+        let catchAnimId = null;
+        let lastFrameTime = 0;
+        let spawnAccumulator = 0;
+
+        let catchScore = 0;
+        const CATCH_TARGET_SCORE = 150;
+        let catchLives = 3;
+        let catchStreak = 0;
+        let shieldActive = false;
+
+        let moveLeftHeld = false;
+        let moveRightHeld = false;
+
+        const player = {
+            x: 170,
+            targetX: 170,
+            width: 58,
+            height: 54,
+            tilt: 0
+        };
+
+        // Pre-allocated Object Pools for zero-GC mobile performance
+        const ITEM_POOL_SIZE = 24;
+        const itemPool = Array.from({ length: ITEM_POOL_SIZE }, () => ({
+            active: false,
+            x: 0,
+            y: 0,
+            vy: 0,
+            radius: 18,
+            emoji: '🧥',
+            points: 15,
+            isHazard: false,
+            isShield: false,
+            wobblePhase: 0
+        }));
+
+        const POPUP_POOL_SIZE = 14;
+        const popupPool = Array.from({ length: POPUP_POOL_SIZE }, () => ({
+            active: false,
+            x: 0,
+            y: 0,
+            vy: -45,
+            life: 0,
+            text: '',
+            color: '#2C221E'
+        }));
+
+        const itemCatalog = [
+            { emoji: '🧥', points: 15, isHazard: false, isShield: false, weight: 36 },
+            { emoji: '☕', points: 12, isHazard: false, isShield: false, weight: 22 },
+            { emoji: '❤️', points: 20, isHazard: false, isShield: false, weight: 14 },
+            { emoji: '🛡️', points: 10, isHazard: false, isShield: true, weight: 8 },
+            { emoji: '🧊', points: 0, isHazard: true, isShield: false, weight: 12 },
+            { emoji: '🌬️', points: 0, isHazard: true, isShield: false, weight: 8 }
+        ];
+
+        function spawnFallingItem() {
+            const slot = itemPool.find(it => !it.active);
+            if (!slot) return;
+
+            const totalWeight = itemCatalog.reduce((sum, entry) => sum + entry.weight, 0);
+            let roll = Math.random() * totalWeight;
+            let chosen = itemCatalog[0];
+            for (const entry of itemCatalog) {
+                roll -= entry.weight;
+                if (roll <= 0) {
+                    chosen = entry;
+                    break;
+                }
+            }
+
+            const margin = 28;
+            slot.active = true;
+            slot.x = margin + Math.random() * Math.max(20, catchWidth - margin * 2);
+            slot.y = -24;
+            // Relaxed, chill fall speed tailored for mobile playability
+            const progressBoost = Math.min(35, (catchScore / CATCH_TARGET_SCORE) * 35);
+            slot.vy = 105 + Math.random() * 35 + progressBoost;
+            slot.radius = chosen.isHazard ? 14 : 20;
+            slot.emoji = chosen.emoji;
+            slot.points = chosen.points;
+            slot.isHazard = chosen.isHazard;
+            slot.isShield = chosen.isShield;
+            slot.wobblePhase = Math.random() * Math.PI * 2;
+        }
+
+        function spawnFloatingPopup(x, y, text, color) {
+            const p = popupPool.find(item => !item.active);
+            if (!p) return;
+            p.active = true;
+            p.x = x;
+            p.y = y;
+            p.vy = -42;
+            p.life = 1.0;
+            p.text = text;
+            p.color = color;
+        }
+
+        function resizeCatchCanvas() {
+            const wrapper = document.getElementById('catchCanvasWrapper');
+            if (!wrapper || !catchCanvas || !catchCtx) return;
+            const rect = wrapper.getBoundingClientRect();
+            const measuredW = rect.width || wrapper.offsetWidth || 340;
+            const measuredH = rect.height || wrapper.offsetHeight || 340;
+            if (measuredW <= 0 || measuredH <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            catchWidth = measuredW;
+            catchHeight = measuredH;
+
+            catchCanvas.width = Math.round(catchWidth * dpr);
+            catchCanvas.height = Math.round(catchHeight * dpr);
+            catchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const halfW = player.width * 0.5;
+            player.x = Math.max(halfW + 6, Math.min(catchWidth - halfW - 6, player.x));
+            player.targetX = player.x;
+        }
+
+        function updateCatchHud() {
+            const livesEl = document.getElementById('catchLivesDisplay');
+            const scoreEl = document.getElementById('catchScoreDisplay');
+            const streakEl = document.getElementById('catchStreakDisplay');
+            const stageEl = document.getElementById('catchStageLabel');
+            const pctEl = document.getElementById('catchPercentLabel');
+            const barEl = document.getElementById('catchCozyBar');
+
+            if (livesEl) {
+                livesEl.textContent = catchLives > 0 ? '❤️'.repeat(catchLives) : '💔';
+            }
+            if (scoreEl) {
+                scoreEl.textContent = `${catchScore} / ${CATCH_TARGET_SCORE}`;
+            }
+            if (streakEl) {
+                const mult = catchStreak >= 4 ? '2x' : '1x';
+                streakEl.textContent = shieldActive ? `${mult} 🛡️` : mult;
+            }
+
+            const pct = Math.min(100, Math.round((catchScore / CATCH_TARGET_SCORE) * 100));
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (barEl) barEl.style.width = `${pct}%`;
+
+            if (stageEl) {
+                if (pct < 35) stageEl.textContent = 'Stage 1: Chilly Parthu 🥶';
+                else if (pct < 75) stageEl.textContent = 'Stage 2: Comfy Hoodie 🧥';
+                else stageEl.textContent = 'Stage 3: Super Cozy 🥰';
+            }
+        }
+
+        function startCatchGame() {
+            resizeCatchCanvas();
+            catchScore = 0;
+            catchLives = 3;
+            catchStreak = 0;
+            shieldActive = false;
+            spawnAccumulator = 0;
+            moveLeftHeld = false;
+            moveRightHeld = false;
+
+            player.x = catchWidth * 0.5;
+            player.targetX = player.x;
+            player.tilt = 0;
+
+            itemPool.forEach(it => { it.active = false; });
+            popupPool.forEach(p => { p.active = false; });
+
+            const overlay = document.getElementById('catchOverlay');
+            const pauseBtn = document.getElementById('catchPauseBtn');
+            if (overlay) overlay.classList.add('hidden');
+            if (pauseBtn) pauseBtn.textContent = '⏸ Pause';
+
+            catchRunning = true;
+            catchPaused = false;
+            updateCatchHud();
+            spawnFallingItem();
+
+            if (catchAnimId !== null) cancelAnimationFrame(catchAnimId);
+            lastFrameTime = performance.now();
+            catchAnimId = requestAnimationFrame(catchGameLoop);
+            MusicEngine.playPop(523.25, 0.2);
+        }
+
+        function togglePauseCatch() {
+            if (!catchRunning) return;
+            catchPaused = !catchPaused;
+            const pauseBtn = document.getElementById('catchPauseBtn');
+            if (pauseBtn) pauseBtn.textContent = catchPaused ? '▶ Resume' : '⏸ Pause';
+
+            if (!catchPaused) {
+                lastFrameTime = performance.now();
+                if (catchAnimId === null) {
+                    catchAnimId = requestAnimationFrame(catchGameLoop);
+                }
+            } else {
+                renderCatchScene();
+            }
+        }
+
+        function endCatchGame(won) {
+            catchRunning = false;
+            catchPaused = false;
+            if (catchAnimId !== null) {
+                cancelAnimationFrame(catchAnimId);
+                catchAnimId = null;
+            }
+
+            const overlay = document.getElementById('catchOverlay');
+            const emojiEl = document.getElementById('catchOverlayEmoji');
+            const titleEl = document.getElementById('catchOverlayTitle');
+            const descEl = document.getElementById('catchOverlayDesc');
+            const btnEl = document.getElementById('catchStartBtn');
+
+            if (overlay) overlay.classList.remove('hidden');
+            if (won) {
+                if (emojiEl) emojiEl.textContent = '🥰🧥💖';
+                if (titleEl) titleEl.textContent = 'Parthu is 100% Warm!';
+                if (descEl) descEl.textContent = 'Secret Confession Unlocked: "I promise to wear my hoodie whenever you say, Boss Kuppi! (+20% Calm)"';
+                if (btnEl) btnEl.textContent = '🔄 Play Again';
+                addCalmPoints(20);
+                launchCelebrationBurst();
+                MusicEngine.playChime();
+                triggerHaptic(25);
+            } else {
+                if (emojiEl) emojiEl.textContent = '🥶🧊';
+                if (titleEl) titleEl.textContent = 'Brrr! Too Chilly!';
+                if (descEl) descEl.textContent = `You scored ${catchScore} cozy points! Try again to keep Parthu warm & earn +20% Calm.`;
+                if (btnEl) btnEl.textContent = '🔄 Try Again';
+                MusicEngine.playPop(329.63, 0.25);
+            }
+        }
+
+        function catchGameLoop(now) {
+            if (!catchRunning || catchPaused || activeTabId !== 'catch' || document.hidden) {
+                catchAnimId = null;
+                return;
+            }
+
+            const rawDt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+            // Clamp dt <= 0.05s to prevent jumps across 60Hz/120Hz or brief frame drops
+            const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
+
+            updateCatchPhysics(dt);
+            renderCatchScene();
+
+            if (catchRunning && !catchPaused) {
+                catchAnimId = requestAnimationFrame(catchGameLoop);
+            }
+        }
+
+        function updateCatchPhysics(dt) {
+            const halfW = player.width * 0.5;
+            const moveSpeed = 290;
+
+            if (moveLeftHeld) player.targetX -= moveSpeed * dt;
+            if (moveRightHeld) player.targetX += moveSpeed * dt;
+
+            player.targetX = Math.max(halfW + 6, Math.min(catchWidth - halfW - 6, player.targetX));
+            const prevX = player.x;
+            player.x += (player.targetX - player.x) * Math.min(1, dt * 16);
+            const vx = (player.x - prevX) / dt;
+            player.tilt = Math.max(-0.22, Math.min(0.22, vx * 0.0006));
+
+            spawnAccumulator += dt;
+            const spawnInterval = Math.max(0.68, 1.05 - (catchScore / CATCH_TARGET_SCORE) * 0.3);
+            if (spawnAccumulator >= spawnInterval) {
+                spawnAccumulator = 0;
+                spawnFallingItem();
+            }
+
+            const playerTopY = catchHeight - player.height - 14;
+            const playerCenterY = playerTopY + player.height * 0.5;
+
+            for (const it of itemPool) {
+                if (!it.active) continue;
+                it.y += it.vy * dt;
+                it.wobblePhase += dt * 3;
+                const drawX = it.x + Math.sin(it.wobblePhase) * 6;
+
+                const dx = Math.abs(drawX - player.x);
+                const dy = Math.abs(it.y - playerCenterY);
+                const hitW = halfW + (it.isHazard ? 6 : 14);
+                const hitH = player.height * 0.45 + (it.isHazard ? 6 : 12);
+
+                if (dx < hitW && dy < hitH) {
+                    it.active = false;
+                    if (it.isHazard) {
+                        if (shieldActive) {
+                            shieldActive = false;
+                            spawnFloatingPopup(player.x, playerTopY - 6, 'Shielded! 🛡️', '#9A721E');
+                            MusicEngine.playPop(587.33, 0.16);
+                            triggerHaptic(14);
+                        } else {
+                            catchLives--;
+                            catchStreak = 0;
+                            spawnFloatingPopup(player.x, playerTopY - 6, 'Brrr! -1 ❤️', '#B85D40');
+                            MusicEngine.playPop(293.66, 0.22);
+                            triggerHaptic(24);
+                            if (catchLives <= 0) {
+                                updateCatchHud();
+                                endCatchGame(false);
+                                return;
+                            }
+                        }
+                    } else if (it.isShield) {
+                        shieldActive = true;
+                        catchScore = Math.min(CATCH_TARGET_SCORE, catchScore + it.points);
+                        spawnFloatingPopup(player.x, playerTopY - 6, 'Warm Shield! 🛡️', '#9A721E');
+                        MusicEngine.playPop(783.99, 0.2);
+                        triggerHaptic(14);
+                    } else {
+                        catchStreak++;
+                        const mult = catchStreak >= 4 ? 2 : 1;
+                        const gained = it.points * mult;
+                        catchScore = Math.min(CATCH_TARGET_SCORE, catchScore + gained);
+                        spawnFloatingPopup(
+                            player.x,
+                            playerTopY - 6,
+                            mult > 1 ? `+${gained} (2x!) ✨` : `+${gained} 🧥`,
+                            '#B85D40'
+                        );
+                        MusicEngine.playPop(659.25, 0.16);
+                        triggerHaptic(10);
+                    }
+
+                    updateCatchHud();
+                    if (catchScore >= CATCH_TARGET_SCORE) {
+                        endCatchGame(true);
+                        return;
+                    }
+                } else if (it.y > catchHeight + 30) {
+                    it.active = false;
+                }
+            }
+
+            for (const p of popupPool) {
+                if (!p.active) continue;
+                p.y += p.vy * dt;
+                p.life -= dt * 1.25;
+                if (p.life <= 0) p.active = false;
+            }
+        }
+
+        function renderCatchScene() {
+            if (!catchCtx) return;
+            catchCtx.clearRect(0, 0, catchWidth, catchHeight);
+
+            // Subtle cozy snow ground strip
+            catchCtx.fillStyle = 'rgba(200, 155, 60, 0.14)';
+            catchCtx.fillRect(0, catchHeight - 14, catchWidth, 14);
+
+            // Draw falling items from SpriteCache
+            for (const it of itemPool) {
+                if (!it.active) continue;
+                const drawX = it.x + Math.sin(it.wobblePhase) * 6;
+                const sprite = SpriteCache.getSprite(it.emoji, 32);
+                const drawDim = 42;
+                catchCtx.drawImage(sprite, drawX - drawDim * 0.5, it.y - drawDim * 0.5, drawDim, drawDim);
+            }
+
+            // Draw Parthu avatar with velocity tilt & optional shield aura
+            const playerY = catchHeight - player.height * 0.5 - 14;
+            catchCtx.save();
+            catchCtx.translate(player.x, playerY);
+            catchCtx.rotate(player.tilt);
+
+            if (shieldActive) {
+                catchCtx.beginPath();
+                catchCtx.arc(0, 0, 32, 0, Math.PI * 2);
+                catchCtx.fillStyle = 'rgba(200, 155, 60, 0.22)';
+                catchCtx.fill();
+                catchCtx.lineWidth = 2;
+                catchCtx.strokeStyle = '#C89B3C';
+                catchCtx.stroke();
+            }
+
+            const avatarEmoji = catchScore >= 100 ? '🥰' : catchScore >= 50 ? '😊' : '🥶';
+            const avatarSprite = SpriteCache.getSprite(avatarEmoji, 42);
+            catchCtx.drawImage(avatarSprite, -26, -26, 52, 52);
+            catchCtx.restore();
+
+            // Draw floating score popups
+            catchCtx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+            catchCtx.textAlign = 'center';
+            for (const p of popupPool) {
+                if (!p.active) continue;
+                catchCtx.globalAlpha = Math.max(0, p.life);
+                catchCtx.fillStyle = p.color;
+                catchCtx.fillText(p.text, p.x, p.y);
+            }
+            catchCtx.globalAlpha = 1;
+
+            if (catchPaused && catchRunning) {
+                catchCtx.fillStyle = 'rgba(44, 34, 30, 0.55)';
+                catchCtx.fillRect(0, 0, catchWidth, catchHeight);
+                catchCtx.fillStyle = '#FFFBF7';
+                catchCtx.font = '700 20px "Cormorant Garamond", serif';
+                catchCtx.textAlign = 'center';
+                catchCtx.fillText('Game Paused ⏸', catchWidth * 0.5, catchHeight * 0.5);
+            }
+        }
+
+        (function setupCatchControls() {
+            if (catchCanvas) {
+                let draggingCatch = false;
+
+                function updatePointerTarget(clientX) {
+                    const rect = catchCanvas.getBoundingClientRect();
+                    if (!rect.width) return;
+                    const relX = clientX - rect.left;
+                    const halfW = player.width * 0.5;
+                    player.targetX = Math.max(halfW + 6, Math.min(catchWidth - halfW - 6, relX));
+                }
+
+                catchCanvas.addEventListener('pointerdown', (e) => {
+                    if (!catchRunning || catchPaused) return;
+                    draggingCatch = true;
+                    try { catchCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+                    updatePointerTarget(e.clientX);
+                });
+
+                catchCanvas.addEventListener('pointermove', (e) => {
+                    if (!draggingCatch || !catchRunning || catchPaused) return;
+                    updatePointerTarget(e.clientX);
+                });
+
+                const releasePointer = (e) => {
+                    draggingCatch = false;
+                    try { catchCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+                };
+                catchCanvas.addEventListener('pointerup', releasePointer);
+                catchCanvas.addEventListener('pointercancel', releasePointer);
+            }
+
+            const leftBtn = document.getElementById('catchLeftBtn');
+            const rightBtn = document.getElementById('catchRightBtn');
+
+            if (leftBtn) {
+                leftBtn.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    moveLeftHeld = true;
+                    moveRightHeld = false;
+                });
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+                    leftBtn.addEventListener(ev, () => { moveLeftHeld = false; });
+                });
+            }
+
+            if (rightBtn) {
+                rightBtn.addEventListener('pointerdown', (e) => {
+                    e.preventDefault();
+                    moveRightHeld = true;
+                    moveLeftHeld = false;
+                });
+                ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+                    rightBtn.addEventListener(ev, () => { moveRightHeld = false; });
+                });
+            }
+
+            window.addEventListener('blur', () => {
+                moveLeftHeld = false;
+                moveRightHeld = false;
+            });
+        })();
+
+        /* ==========================================================================
+           5. TAB 3: MEMORY MATCH (STRICT LOCK) & SCRATCH-TO-REVEAL GOLD FOIL CARDS
+           ========================================================================== */
+        const memoryPairsData = [
+            { id: 'hoodie', emoji: '🧥', note: 'Matched! You always make sure I wear my hoodie & stay warm.' },
+            { id: 'coffee', emoji: '☕', note: 'Matched! Every coffee tastes 10x sweeter when I\'m with you.' },
+            { id: 'heart', emoji: '💖', note: 'Matched! Nobody in this world cares for me like Kuppi does.' },
+            { id: 'scarf', emoji: '🧣', note: 'Matched! Your cute scolding is my favorite love language.' },
+            { id: 'star', emoji: '✨', note: 'Matched! One smile from you fixes my whole day instantly.' },
+            { id: 'chocolate', emoji: '🍫', note: 'Matched! Sweeter than chocolate, warmer than a cozy hoodie.' }
+        ];
+
+        let memoryCardsState = [];
+        let flippedIndices = [];
+        let matchedPairsCount = 0;
+        let memoryBoardLocked = false;
+        let memoryMismatchTimer = null;
+
+        function initMemoryGame() {
+            clearTimeout(memoryMismatchTimer);
+            memoryMismatchTimer = null;
+            memoryBoardLocked = false;
+            flippedIndices = [];
+            matchedPairsCount = 0;
+
+            const statusEl = document.getElementById('memoryMatchCount');
+            const noteEl = document.getElementById('memoryMatchNote');
+            const gridEl = document.getElementById('memoryGrid');
+            if (!gridEl) return;
+
+            if (statusEl) statusEl.textContent = '0 / 6 Matched';
+            if (noteEl) noteEl.textContent = 'Tap any two cards to uncover why Parthu adores you...';
+
+            const deck = [...memoryPairsData, ...memoryPairsData]
+                .map((item, idx) => ({ ...item, uid: idx, flipped: false, matched: false }))
+                .sort(() => Math.random() - 0.5);
+
+            memoryCardsState = deck;
+            gridEl.innerHTML = '';
+
+            deck.forEach((card, index) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'memory-card-btn relative h-[76px] rounded-2xl focus:outline-none select-none';
+                btn.dataset.index = String(index);
+                btn.setAttribute('aria-label', 'Memory card');
+                btn.innerHTML = `
+                    <div class="memory-card-inner w-full h-full">
+                        <div class="memory-face bg-gradient-to-br from-terracotta/90 to-goldDark text-white shadow-sm border border-gold/40 text-xl">
+                            💌
+                        </div>
+                        <div class="memory-face memory-back bg-cream border-2 border-gold/50 text-3xl shadow-inner">
+                            ${card.emoji}
+                        </div>
+                    </div>
+                `;
+                btn.addEventListener('click', () => handleMemoryCardTap(index));
+                gridEl.appendChild(btn);
+            });
+        }
+
+        function handleMemoryCardTap(index) {
+            if (memoryBoardLocked) return;
+            const card = memoryCardsState[index];
+            if (!card || card.flipped || card.matched) return;
+            if (flippedIndices.length >= 2) return;
+
+            card.flipped = true;
+            flippedIndices.push(index);
+
+            const gridEl = document.getElementById('memoryGrid');
+            const btn = gridEl?.children[index];
+            if (btn) btn.classList.add('flipped');
+
+            MusicEngine.playPop(523.25, 0.14);
+            triggerHaptic(10);
+
+            if (flippedIndices.length === 2) {
+                memoryBoardLocked = true;
+                const [firstIdx, secondIdx] = flippedIndices;
+                const firstCard = memoryCardsState[firstIdx];
+                const secondCard = memoryCardsState[secondIdx];
+
+                if (firstCard.id === secondCard.id) {
+                    firstCard.matched = true;
+                    secondCard.matched = true;
+                    matchedPairsCount++;
+                    flippedIndices = [];
+                    memoryBoardLocked = false;
+
+                    const statusEl = document.getElementById('memoryMatchCount');
+                    const noteEl = document.getElementById('memoryMatchNote');
+                    if (statusEl) statusEl.textContent = `${matchedPairsCount} / 6 Matched`;
+                    if (noteEl) noteEl.textContent = firstCard.note;
+
+                    addCalmPoints(8);
+                    MusicEngine.playPop(783.99, 0.22);
+                    triggerHaptic(18);
+
+                    if (matchedPairsCount === 6) {
+                        if (noteEl) noteEl.textContent = '🎉 All 6 Matched! You unlocked Parthu\'s whole heart (+15% Calm)!';
+                        addCalmPoints(15);
+                        launchCelebrationBurst();
+                        MusicEngine.playChime();
+                    }
+                } else {
+                    memoryMismatchTimer = setTimeout(() => {
+                        firstCard.flipped = false;
+                        secondCard.flipped = false;
+                        const b1 = gridEl?.children[firstIdx];
+                        const b2 = gridEl?.children[secondIdx];
+                        if (b1) b1.classList.remove('flipped');
+                        if (b2) b2.classList.remove('flipped');
+                        flippedIndices = [];
+                        memoryBoardLocked = false;
+                    }, 650);
+                }
+            }
+        }
+
+        const scratchRevealedState = [false, false, false];
+        const scratchListenersBound = new WeakSet();
+
+        function paintGoldFoilOverlay(canvas, idx) {
+            if (!canvas || scratchRevealedState[idx]) return;
+            const parent = canvas.parentElement;
+            if (!parent) return;
+            const rect = parent.getBoundingClientRect();
+            const w = rect.width || parent.offsetWidth;
+            const h = rect.height || parent.offsetHeight;
+            if (w <= 0 || h <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#D9B15F');
+            grad.addColorStop(0.5, '#C89B3C');
+            grad.addColorStop(1, '#B38528');
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`✨ Rub Here to Reveal Secret #${idx + 1} ✨`, w * 0.5, h * 0.5);
+        }
+
+        function initScratchCards(forceReset = false) {
+            const canvases = document.querySelectorAll('.scratch-canvas');
+            canvases.forEach((canvas, idx) => {
+                if (forceReset) {
+                    scratchRevealedState[idx] = false;
+                    canvas.style.opacity = '1';
+                    canvas.style.pointerEvents = 'auto';
+                }
+
+                if (!scratchRevealedState[idx]) {
+                    paintGoldFoilOverlay(canvas, idx);
+                }
+
+                if (scratchListenersBound.has(canvas)) return;
+                scratchListenersBound.add(canvas);
+
+                let isScratching = false;
+                let lastPt = null;
+                let strokeCounter = 0;
+
+                function getLocalPos(e) {
+                    const rect = canvas.getBoundingClientRect();
+                    return {
+                        x: e.clientX - rect.left,
+                        y: e.clientY - rect.top
+                    };
+                }
+
+                function scratchAt(pt) {
+                    if (scratchRevealedState[idx]) return;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.lineWidth = 34;
+
+                    ctx.beginPath();
+                    if (lastPt) {
+                        ctx.moveTo(lastPt.x, lastPt.y);
+                        ctx.lineTo(pt.x, pt.y);
+                    } else {
+                        ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+                    }
+                    ctx.stroke();
+                    lastPt = pt;
+
+                    strokeCounter++;
+                    if (strokeCounter % 6 === 0) {
+                        checkScratchCompletion(canvas, idx);
+                    }
+                }
+
+                canvas.addEventListener('pointerdown', (e) => {
+                    if (scratchRevealedState[idx]) return;
+                    isScratching = true;
+                    lastPt = null;
+                    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                    scratchAt(getLocalPos(e));
+                });
+
+                canvas.addEventListener('pointermove', (e) => {
+                    if (!isScratching || scratchRevealedState[idx]) return;
+                    scratchAt(getLocalPos(e));
+                });
+
+                const endScratch = (e) => {
+                    if (!isScratching) return;
+                    isScratching = false;
+                    lastPt = null;
+                    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+                    checkScratchCompletion(canvas, idx);
+                };
+
+                canvas.addEventListener('pointerup', endScratch);
+                canvas.addEventListener('pointercancel', endScratch);
+            });
+        }
+
+        function checkScratchCompletion(canvas, idx) {
+            if (scratchRevealedState[idx] || canvas.width === 0 || canvas.height === 0) return;
+            try {
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let transparentSamples = 0;
+                let totalSamples = 0;
+                for (let i = 3; i < imgData.length; i += 64) {
+                    totalSamples++;
+                    if (imgData[i] < 40) transparentSamples++;
+                }
+                if (totalSamples > 0 && transparentSamples / totalSamples >= 0.42) {
+                    scratchRevealedState[idx] = true;
+                    canvas.style.transition = 'opacity 0.35s ease';
+                    canvas.style.opacity = '0';
+                    canvas.style.pointerEvents = 'none';
+                    addCalmPoints(10);
+                    MusicEngine.playPop(659.25, 0.24);
+                    triggerHaptic(18);
+                }
+            } catch (_) {}
+        }
+
+        function resetAllScratchCards() {
+            initScratchCards(true);
+            showToast('Gold foil restored! Scratch again ✨');
+        }
+
+        /* ==========================================================================
+           6. TAB 4: SATISFY PLAYGROUND (4-4-4 BREATHING + BUBBLE WRAP + STARLIGHT SWIRL)
+           ========================================================================== */
+        let breathingIntervalId = null;
+        let breathingActive = false;
+
+        function toggleBreathingGuide() {
+            if (breathingActive) stopBreathingGuide();
+            else startBreathingGuide();
+        }
+
+        function startBreathingGuide() {
+            stopBreathingGuide();
+            breathingActive = true;
+            const btn = document.getElementById('breathToggleBtn');
+            const orb = document.getElementById('breathOrb');
+            const phaseEl = document.getElementById('breathPhaseText');
+            const subEl = document.getElementById('breathSubText');
+            if (btn) btn.textContent = '⏹ Stop';
+
+            const phases = [
+                { title: 'Inhale Slowly...', sub: 'Breathe in calm warmth (4s)', scale: 'scale-125', freq: 392.00 },
+                { title: 'Hold Gently...', sub: 'Let all the gussa soften (4s)', scale: 'scale-125', freq: 440.00 },
+                { title: 'Exhale & Relax...', sub: 'Everything is okay, Krupa (4s)', scale: 'scale-90', freq: 329.63 }
+            ];
+
+            let step = 0;
+            const runPhase = () => {
+                if (!breathingActive || document.hidden || activeTabId !== 'satisfy') {
+                    stopBreathingGuide();
+                    return;
+                }
+                const p = phases[step % phases.length];
+                if (phaseEl) phaseEl.textContent = p.title;
+                if (subEl) subEl.textContent = p.sub;
+                if (orb) {
+                    orb.classList.remove('scale-90', 'scale-100', 'scale-125');
+                    orb.classList.add(p.scale);
+                }
+                MusicEngine.playPop(p.freq, 0.35);
+                if (step > 0 && step % 3 === 0) addCalmPoints(5);
+                step++;
+            };
+
+            runPhase();
+            breathingIntervalId = setInterval(runPhase, 4000);
+        }
+
+        function stopBreathingGuide() {
+            breathingActive = false;
+            if (breathingIntervalId !== null) {
+                clearInterval(breathingIntervalId);
+                breathingIntervalId = null;
+            }
+            const btn = document.getElementById('breathToggleBtn');
+            const orb = document.getElementById('breathOrb');
+            const phaseEl = document.getElementById('breathPhaseText');
+            const subEl = document.getElementById('breathSubText');
+            if (btn) btn.textContent = '▶ Start';
+            if (orb) {
+                orb.classList.remove('scale-90', 'scale-125');
+                orb.classList.add('scale-100');
+            }
+            if (phaseEl) phaseEl.textContent = 'Tap Start';
+            if (subEl) subEl.textContent = '4s Inhale • 4s Hold • 4s Exhale';
+        }
+
+        // 6x6 Pop the Gussa Bubble Wrap
+        const sweetBubbleWords = ['Calm ✨', 'Warm 🧥', 'Cute 🥰', 'Smile 😊', 'Loved 💖', 'Cozy ☕'];
+        const pentatonicNotes = [392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 783.99];
+        let poppedBubblesCount = 0;
+
+        function buildBubbleGrid() {
+            const grid = document.getElementById('bubbleGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            poppedBubblesCount = 0;
+            const counterEl = document.getElementById('bubblePopCounter');
+            if (counterEl) counterEl.textContent = '0 / 36 Popped';
+
+            for (let i = 0; i < 36; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble-cell h-11 rounded-full bg-gradient-to-br from-roseSoft via-cream to-gold/30 border border-gold/40 shadow-sm flex items-center justify-center text-[10px] font-bold text-espresso/80 cursor-pointer';
+                bubble.dataset.popped = '0';
+                bubble.textContent = i % 5 === 0 ? '🧥' : i % 3 === 0 ? '💖' : '✨';
+                grid.appendChild(bubble);
+            }
+        }
+
+        function popSingleBubble(el) {
+            if (!el || !el.classList.contains('bubble-cell') || el.dataset.popped === '1') return;
+            el.dataset.popped = '1';
+            el.classList.add('popped');
+            el.textContent = sweetBubbleWords[poppedBubblesCount % sweetBubbleWords.length];
+
+            poppedBubblesCount++;
+            const counterEl = document.getElementById('bubblePopCounter');
+            if (counterEl) counterEl.textContent = `${poppedBubblesCount} / 36 Popped`;
+
+            const note = pentatonicNotes[poppedBubblesCount % pentatonicNotes.length];
+            MusicEngine.playPop(note, 0.16);
+            triggerHaptic(10);
+
+            if (poppedBubblesCount % 6 === 0) addCalmPoints(5);
+            if (poppedBubblesCount === 36) {
+                showToast('All 36 gussa bubbles popped! +10% Calm ✨');
+                addCalmPoints(10);
+                MusicEngine.playChime();
+            }
+        }
+
+        (function setupBubbleGridTouch() {
+            const grid = document.getElementById('bubbleGrid');
+            if (!grid) return;
+            let sliding = false;
+
+            grid.addEventListener('pointerdown', (e) => {
+                sliding = true;
+                popSingleBubble(e.target.closest('.bubble-cell'));
+            });
+
+            grid.addEventListener('pointermove', (e) => {
+                if (!sliding) return;
+                const target = document.elementFromPoint(e.clientX, e.clientY);
+                if (target) popSingleBubble(target.closest('.bubble-cell'));
+            });
+
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+                grid.addEventListener(ev, () => { sliding = false; });
+            });
+        })();
+
+        // Cozy Yarn & Starlight Swirl Canvas (Bounded <= 120 Total Particles)
+        const starlightCanvas = document.getElementById('starlightCanvas');
+        const starlightCtx = starlightCanvas ? starlightCanvas.getContext('2d') : null;
+        let starlightWidth = 340;
+        let starlightHeight = 240;
+        let starlightAnimId = null;
+        const starlightTrails = [];
+        const starlightParticles = [];
+        const MAX_TRAILS = 65;
+        const MAX_PARTICLES = 55; // 65 + 55 = 120 bounded active items
+
+        function resizeStarlightCanvas() {
+            const wrapper = document.getElementById('starlightWrapper');
+            if (!wrapper || !starlightCanvas || !starlightCtx) return;
+            const rect = wrapper.getBoundingClientRect();
+            const w = rect.width || wrapper.offsetWidth || 340;
+            const h = rect.height || wrapper.offsetHeight || 240;
+            if (w <= 0 || h <= 0) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            starlightWidth = w;
+            starlightHeight = h;
+            starlightCanvas.width = Math.round(w * dpr);
+            starlightCanvas.height = Math.round(h * dpr);
+            starlightCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function clearStarlightCanvas() {
+            starlightTrails.length = 0;
+            starlightParticles.length = 0;
+            if (starlightCtx) starlightCtx.clearRect(0, 0, starlightWidth, starlightHeight);
+            showToast('Starlight canvas cleared ✨');
+        }
+
+        function startStarlightLoop() {
+            if (starlightAnimId !== null || activeTabId !== 'satisfy' || document.hidden) return;
+            const step = () => {
+                if (activeTabId !== 'satisfy' || document.hidden) {
+                    starlightAnimId = null;
+                    return;
+                }
+                renderStarlightFrame();
+                starlightAnimId = requestAnimationFrame(step);
+            };
+            starlightAnimId = requestAnimationFrame(step);
+        }
+
+        function stopStarlightLoop() {
+            if (starlightAnimId !== null) {
+                cancelAnimationFrame(starlightAnimId);
+                starlightAnimId = null;
+            }
+        }
+
+        function renderStarlightFrame() {
+            if (!starlightCtx) return;
+            starlightCtx.fillStyle = 'rgba(255, 251, 247, 0.16)';
+            starlightCtx.fillRect(0, 0, starlightWidth, starlightHeight);
+
+            for (let i = starlightTrails.length - 1; i >= 0; i--) {
+                const t = starlightTrails[i];
+                t.life -= 0.02;
+                if (t.life <= 0) {
+                    starlightTrails.splice(i, 1);
+                    continue;
+                }
+                starlightCtx.beginPath();
+                starlightCtx.moveTo(t.x1, t.y1);
+                starlightCtx.lineTo(t.x2, t.y2);
+                starlightCtx.strokeStyle = t.color;
+                starlightCtx.globalAlpha = t.life;
+                starlightCtx.lineWidth = 4 * t.life;
+                starlightCtx.lineCap = 'round';
+                starlightCtx.stroke();
+            }
+
+            for (let i = starlightParticles.length - 1; i >= 0; i--) {
+                const p = starlightParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= 0.022;
+                if (p.life <= 0) {
+                    starlightParticles.splice(i, 1);
+                    continue;
+                }
+                starlightCtx.globalAlpha = p.life;
+                starlightCtx.font = '14px sans-serif';
+                starlightCtx.textAlign = 'center';
+                starlightCtx.fillText(p.emoji, p.x, p.y);
+            }
+            starlightCtx.globalAlpha = 1;
+        }
+
+        (function setupStarlightPointer() {
+            if (!starlightCanvas) return;
+            let drawing = false;
+            let prevPos = null;
+            let chimeTick = 0;
+            const colors = ['#D97757', '#C89B3C', '#E29578', '#B85D40'];
+
+            function addSwirlPoint(clientX, clientY) {
+                const rect = starlightCanvas.getBoundingClientRect();
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                if (prevPos) {
+                    if (starlightTrails.length >= MAX_TRAILS) starlightTrails.shift();
+                    starlightTrails.push({
+                        x1: prevPos.x,
+                        y1: prevPos.y,
+                        x2: x,
+                        y2: y,
+                        life: 1,
+                        color: colors[chimeTick % colors.length]
+                    });
+                }
+
+                if (chimeTick % 3 === 0) {
+                    if (starlightParticles.length >= MAX_PARTICLES) starlightParticles.shift();
+                    starlightParticles.push({
+                        x,
+                        y,
+                        vx: (Math.random() - 0.5) * 1.4,
+                        vy: -0.6 - Math.random() * 1.1,
+                        life: 1,
+                        emoji: chimeTick % 6 === 0 ? '💖' : '✨'
+                    });
+                }
+
+                if (chimeTick % 14 === 0) {
+                    const note = pentatonicNotes[Math.floor(chimeTick / 14) % pentatonicNotes.length];
+                    MusicEngine.playPop(note, 0.25);
+                }
+
+                chimeTick++;
+                prevPos = { x, y };
+            }
+
+            starlightCanvas.addEventListener('pointerdown', (e) => {
+                drawing = true;
+                prevPos = null;
+                try { starlightCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+                addSwirlPoint(e.clientX, e.clientY);
+            });
+
+            starlightCanvas.addEventListener('pointermove', (e) => {
+                if (!drawing) return;
+                addSwirlPoint(e.clientX, e.clientY);
+            });
+
+            const stopDraw = (e) => {
+                drawing = false;
+                prevPos = null;
+                try { starlightCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+            };
+            starlightCanvas.addEventListener('pointerup', stopDraw);
+            starlightCanvas.addEventListener('pointercancel', stopDraw);
+        })();
+
+        /* ==========================================================================
+           7. TAB 5: DATE WHEEL, CLAMPED DODGE BUTTON & VIP PEACE PASS
+           ========================================================================== */
+        const wheelSlices = [
+            { label: 'Hot Coffee ☕', prize: 'Hot Coffee & Pastry Date ☕', color: '#D97757' },
+            { label: '2 Hoodies 🧥', prize: 'Parthu Wears 2 Cozy Hoodies 🧥', color: '#C89B3C' },
+            { label: '10 Compliments 💖', prize: '10 Non-Stop Compliments 💖', color: '#E29578' },
+            { label: 'Ice Cream 🍦', prize: 'Late Night Ice Cream Treat 🍦', color: '#B85D40' },
+            { label: 'Long Drive 🚗', prize: 'Scenic Long Drive + Music 🚗', color: '#D4A359' },
+            { label: 'Your Choice 👑', prize: 'Boss Kuppi\'s Wildcard Wish 👑', color: '#C96A5B' }
+        ];
+
+        let currentWheelAngle = 0;
+        let wheelSpinning = false;
+
+        function drawDateWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const size = 250;
+            const center = size / 2;
+            const radius = center - 6;
+            const sliceAngle = (Math.PI * 2) / wheelSlices.length;
+
+            ctx.clearRect(0, 0, size, size);
+
+            wheelSlices.forEach((slice, i) => {
+                const startAngle = i * sliceAngle - Math.PI / 2;
+                const endAngle = startAngle + sliceAngle;
+
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = slice.color;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#FFFBF7';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(slice.label, radius - 14, 4);
+                ctx.restore();
+            });
+        }
+
+        function spinDateWheel() {
+            if (wheelSpinning) return;
+            wheelSpinning = true;
+            const spinBtn = document.getElementById('spinWheelBtn');
+            const canvas = document.getElementById('wheelCanvas');
+            if (spinBtn) spinBtn.disabled = true;
+
+            const extraSpins = 4 + Math.floor(Math.random() * 3);
+            const randomOffset = Math.floor(Math.random() * 360);
+            currentWheelAngle += extraSpins * 360 + randomOffset;
+
+            if (canvas) canvas.style.transform = `rotate(${currentWheelAngle}deg)`;
+
+            MusicEngine.playPop(440, 0.3);
+            triggerHaptic(15);
+
+            setTimeout(() => {
+                const normalized = ((360 - (currentWheelAngle % 360)) + 360) % 360;
+                const sliceDeg = 360 / wheelSlices.length;
+                const winningIdx = Math.floor(normalized / sliceDeg) % wheelSlices.length;
+                const won = wheelSlices[winningIdx];
+
+                latestWheelPrize = won.prize;
+                const bonusTextEl = document.getElementById('wheelBonusText');
+                if (bonusTextEl) bonusTextEl.textContent = won.prize;
+
+                addCalmPoints(10);
+                updateCustomVoucher(true);
+                MusicEngine.playChime();
+                triggerHaptic(22);
+                showToast(`Wheel Landed on: ${won.prize}`);
+
+                wheelSpinning = false;
+                if (spinBtn) spinBtn.disabled = false;
+            }, 3450);
+        }
+
+        let dodgeCount = 0;
+        const dodgeLabels = [
+            'Still Mad 😤',
+            'Too Slow! 😜',
+            'Missed Me! 🏃‍♂️',
+            'Wear Hoodie First! 🧥',
+            'Okay Maybe... 🥺',
+            'Tap Green Button! 💖'
+        ];
+
+        function dodgeNoButton(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const arena = document.getElementById('forgivenessArena');
+            const btn = document.getElementById('noDodgeBtn');
+            if (!arena || !btn) return;
+
+            const arenaW = arena.clientWidth || 280;
+            const arenaH = arena.clientHeight || 112;
+            const btnW = btn.offsetWidth || 120;
+            const btnH = btn.offsetHeight || 48;
+
+            const pad = 8;
+            const maxX = Math.max(pad, arenaW - btnW - pad);
+            const maxY = Math.max(pad, arenaH - btnH - pad);
+
+            const nextX = Math.floor(pad + Math.random() * Math.max(1, maxX - pad));
+            const nextY = Math.floor(pad + Math.random() * Math.max(1, maxY - pad));
+
+            btn.style.position = 'absolute';
+            btn.style.left = `${nextX}px`;
+            btn.style.top = `${nextY}px`;
+            btn.style.zIndex = '20';
+
+            dodgeCount++;
+            btn.textContent = dodgeLabels[dodgeCount % dodgeLabels.length];
+            MusicEngine.playPop(587.33, 0.12);
+            triggerHaptic(10);
+        }
+
+        function handleForgiveClick() {
+            const voucher = document.getElementById('vipCouponBox');
+            const arena = document.getElementById('forgivenessArena');
+            if (voucher) {
+                voucher.classList.remove('hidden');
+                voucher.classList.add('animate-pop');
+            }
+            if (arena) {
+                arena.innerHTML = `
+                    <div class="w-full py-3 px-4 rounded-2xl bg-roseSoft/70 border border-terracotta/30 text-center space-y-1 animate-pop">
+                        <div class="text-2xl">🥰💖🧥</div>
+                        <p class="font-serif text-lg font-bold text-espresso">Forgiveness Unlocked!</p>
+                        <p class="text-xs text-taupe">Customize your VIP Peace Pass below and send it to Parthu!</p>
+                    </div>
+                `;
+            }
+            addCalmPoints(25);
+            updateCustomVoucher(true);
+            launchCelebrationBurst();
+            MusicEngine.playChime();
+            triggerHaptic(28);
+            showToast('Yay! VIP Peace Pass Unlocked 💖');
+        }
+
+        function buildVoucherShareText() {
+            const treat = document.getElementById('customTreatSelect')?.value || 'Hot Coffee & Dessert Date ☕🍰';
+            const hoodieRule = document.getElementById('customHoodieSelect')?.value || 'Must wear 1 warm hoodie every evening 🧥';
+            const note = (document.getElementById('customNoteInput')?.value || '').trim();
+
+            let msg = `Okay Parthu, I am calm now and I forgive you! ❤️ Redeeming my Kuppi VIP Pass:\n• Date Treat: ${treat}\n• Hoodie Rule: ${hoodieRule}\n• Assigned Dare(s): ${getFormattedDaresSummary()}\n• Wheel Bonus: ${latestWheelPrize}`;
+            if (note) msg += `\n• Note: "${note}"`;
+            return msg;
+        }
+
+        function updateCustomVoucher(shouldPersist = true) {
+            const treat = document.getElementById('customTreatSelect')?.value || '';
+            const hoodieRule = document.getElementById('customHoodieSelect')?.value || '';
+            const note = (document.getElementById('customNoteInput')?.value || '').trim();
+
+            const titleEl = document.getElementById('voucherTitleDisplay');
+            const hoodieEl = document.getElementById('voucherHoodieDisplay');
+            const dareEl = document.getElementById('voucherAssignedDareDisplay');
+            const bonusEl = document.getElementById('voucherWheelBonus');
+            const noteRow = document.getElementById('voucherNoteRow');
+            const noteEl = document.getElementById('voucherNoteDisplay');
+            const waBtn = document.getElementById('whatsappSendBtn');
+
+            if (titleEl) titleEl.textContent = treat;
+            if (hoodieEl) hoodieEl.textContent = hoodieRule;
+            if (dareEl) dareEl.textContent = getFormattedDaresSummary();
+            if (bonusEl) bonusEl.textContent = latestWheelPrize;
+
+            if (noteRow && noteEl) {
+                if (note) {
+                    noteEl.textContent = `"${note}"`;
+                    noteRow.classList.remove('hidden');
+                } else {
+                    noteRow.classList.add('hidden');
+                }
+            }
+
+            if (waBtn) {
+                waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(buildVoucherShareText())}`;
+            }
+
+            if (shouldPersist) persistAppState();
+        }
+
+        function copyVoucherMessage() {
+            const text = buildVoucherShareText();
+            const feedback = document.getElementById('copyFeedbackText');
+
+            const markCopied = () => {
+                if (feedback) feedback.classList.remove('hidden');
+                MusicEngine.playPop(659.25, 0.2);
+                triggerHaptic(15);
+                showToast('VIP Peace Pass copied to clipboard! 📋');
+            };
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) {
+                    markCopied();
+                    return;
+                }
+            } catch (_) {}
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+                    showToast('Tap Send Directly on WhatsApp above 💬');
+                });
+            }
+        }
+
+        function launchCelebrationBurst() {
+            const emojis = ['💖', '🧥', '✨', '☕', '🥰'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.textContent = emojis[i % emojis.length];
+                el.style.position = 'fixed';
+                el.style.left = `${15 + Math.random() * 70}vw`;
+                el.style.top = `${25 + Math.random() * 40}vh`;
+                el.style.fontSize = `${18 + Math.random() * 14}px`;
+                el.style.pointerEvents = 'none';
+                el.style.zIndex = '9999';
+                el.style.transition = 'transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease';
+                document.body.appendChild(el);
+
+                requestAnimationFrame(() => {
+                    el.style.transform = `translate3d(${(Math.random() - 0.5) * 140}px, ${-80 - Math.random() * 120}px, 0) scale(1.2)`;
+                    el.style.opacity = '0';
+                });
+
+                setTimeout(() => {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, 1150);
+            }
+        }
+
+        /* ==========================================================================
+           8. INITIALIZATION & GLOBAL VISIBILITY / RESIZE HANDLERS
+           ========================================================================== */
+        document.addEventListener('visibilitychange', () => {
+            MusicEngine.handleVisibilityChange();
+            if (document.hidden) {
+                if (catchRunning && !catchPaused) togglePauseCatch();
+                stopBreathingGuide();
+                stopStarlightLoop();
+            } else if (activeTabId === 'satisfy') {
+                resizeStarlightCanvas();
+                startStarlightLoop();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (activeTabId === 'catch') {
+                resizeCatchCanvas();
+                if (!catchRunning || catchPaused) renderCatchScene();
+            } else if (activeTabId === 'cards') {
+                initScratchCards(false);
+            } else if (activeTabId === 'satisfy') {
+                resizeStarlightCanvas();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                ['kuppi_parthu_app_v1', 'kuppi_parthu_hoodie_v1'].forEach(oldKey => {
+                    const legacyRaw = window.localStorage.getItem(oldKey);
+                    if (legacyRaw && !window.localStorage.getItem(STORAGE_KEY)) {
+                        window.localStorage.setItem(STORAGE_KEY, legacyRaw);
+                    }
+                    window.localStorage.removeItem(oldKey);
+                });
+
+                const currentRaw = window.localStorage.getItem(STORAGE_KEY);
+                if (currentRaw && (currentRaw.includes('hoodie stays zipped up') || currentRaw.includes('one text from you warms me up'))) {
+                    const updatedRaw = currentRaw
+                        .replace(/Secret #2: From today, my hoodie stays zipped up—because your smile means everything to me\. 🧥✨/g, 'Secret #2: Even when you scold me, all I can think about is how adorable you look caring for me. 🥰✨')
+                        .replace(/Secret #2: Even on the coldest days, one text from you warms me up faster than any hoodie ever could\. ☕💖/g, 'Secret #1: You are officially permitted to steal my favorite hoodie whenever we meet. 🧥💕');
+                    window.localStorage.setItem(STORAGE_KEY, updatedRaw);
+                }
+            } catch (_) {}
+
+            hydrateAppState();
+            initMemoryGame();
+            buildBubbleGrid();
+            drawDateWheel();
+            updateCustomVoucher(false);
+            updateCertificateLink();
+        });
+    </script>
+</body>
+</html>
